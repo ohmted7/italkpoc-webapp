@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="th" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>POC Dispatch System — ศูนย์สั่งการวิทยุสื่อสาร</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- EVRC WASM & Protobuf Codec -->
+    <script>
+      var Module = {
+        locateFile: function (path) {
+          if (path.endsWith('.wasm')) return './static/codeco/' + path;
+          return path;
+        },
+        onRuntimeInitialized: function () {
+          window.__TYT_WASM_READY__ = true;
+          if (typeof window.evrc_init === 'function') {
+            try { window.evrc_init(); } catch (e) { console.warn('evrc_init error:', e); }
+          }
+          window.dispatchEvent(new Event('tyt-wasm-ready'));
+        }
+      };
+    </script>
+    <script src="./static/codeco/tyt.js"></script>
+    <script src="./static/codeco/codeco.js"></script>
+  </head>
+  <body class="bg-[#050b14] text-slate-100 antialiased selection:bg-cyan-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
