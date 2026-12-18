@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: italkpoc-webapp
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ITALKPOC_API_BASE
+        value: https://www.italkpoc.com/radio/Api
+      - key: ITALKPOC_WS_URL
+        value: wss://www.italkpoc.com/wss/
+      - key: ENABLE_VOICE_RECORDING
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://nachaliang.phetchabun.police.go.th,http://localhost:5173
+      - key: ITALKPOC_MASTER_ACCOUNT
+        value: "488089002833"
+      - key: ITALKPOC_DEFAULT_GID
+        value: "6278"

@@ -1,0 +1,8 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+*.log
+.hub-master-session.json
+server/.hub-master-session.json
+
